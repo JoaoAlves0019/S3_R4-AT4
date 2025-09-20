@@ -4,38 +4,25 @@ const PORT = 8080
 
 const fs = require("fs");
 
-app.get ("/usuarios", (req, res)=>{
+app.get ("/eventos", (req, res)=>{
+    try {
 
+        const data = fs.readFileSync("./eventos.json", "utf-8");
 
-     try {
-        // Lendo o arquivo JSON  
-        const data = fs.readFileSync("./usuarios.json", "utf-8");
-        
-        // Transformando o JSON em objeto JS
-        let usuarios = JSON.parse(data);
+        let eventos = JSON.parse(data)
 
-        const   {nomeUsuario} = req.query;
+        const {dataEvento} = req.query;
 
-            if  (nomeUsuario)   {
-
-        usuarios = usuarios.filter(usuario=>usuario
-            .nome.toLowerCase()
-            .includes(nomeUsuario.toLowerCase())        
-        )
+        if  (dataEvento) {
+            eventos = eventos.filter(evento=>evento.data <= dataEvento)
         }
-        
-
-
-        
-        res.status(200).json(usuarios)
+        res.status(200).json(eventos);
     } catch (error) {
-    console.error("Erro ao ler arquivo JSON:", error);
-    res.status(500).json({message: "Erro interno no servidor"});
-     }
+        console.error("Erro ao ler arquivo JSON:", error);
+        res.status(500).json({message: "Erro interno no servidor"});
+    }
 })
-
-
 
 app.listen(PORT, ()=>{
     console.log(`O servidor esta sendo executado na porta http://localhost:${PORT}`)
-})
+});

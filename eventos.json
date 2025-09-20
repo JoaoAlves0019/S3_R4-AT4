@@ -1,0 +1,17 @@
+[
+    {
+        "id": 213,
+        "nome": "Aniversario",
+        "Data": "2026-01-13"
+    },
+    {
+        "id": 123,
+        "nome": "Carnaval",
+        "Data": "2026-02-21"
+    },
+    {
+        "id": 908,
+        "nome": "Festa Junina",
+        "Data": "2026-05-24"
+    }
+]
